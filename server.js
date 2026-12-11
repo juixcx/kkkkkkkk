@@ -9,7 +9,7 @@ const { minify: minifyHtml } = require('html-minifier-terser');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
-const MAX_CHARS = 500_000;
+const MAX_CHARS = 50 * 1024 * 1024;
 
 app.disable('x-powered-by');
 app.use(helmet({
