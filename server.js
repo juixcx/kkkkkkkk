@@ -29,6 +29,11 @@ app.use(helmet({
 app.use(express.json({ limit: '2mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Serve the main web interface explicitly at the root URL.
+app.get('/', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
 app.use('/api/', rateLimit({
   windowMs: 60_000,
   limit: 30,
@@ -70,18 +75,36 @@ function obfuscatorOptions(level) {
     };
   }
 
+  if (level === 'maximum') {
+    return {
+      ...base,
+      controlFlowFlattening: true,
+      controlFlowFlatteningThreshold: 0.7,
+      deadCodeInjection: true,
+      deadCodeInjectionThreshold: 0.12,
+      stringArrayEncoding: ['base64'],
+      stringArrayWrappersCount: 2,
+      stringArrayWrappersType: 'function',
+      stringArrayWrappersChainedCalls: true,
+      splitStrings: true,
+      splitStringsChunkLength: 8
+    };
+  }
+
   return {
     ...base,
     controlFlowFlattening: true,
-    controlFlowFlatteningThreshold: 0.7,
+    controlFlowFlatteningThreshold: 0.85,
     deadCodeInjection: true,
-    deadCodeInjectionThreshold: 0.12,
-    stringArrayEncoding: ['base64'],
-    stringArrayWrappersCount: 2,
+    deadCodeInjectionThreshold: 0.18,
+    stringArrayEncoding: ['rc4'],
+    stringArrayWrappersCount: 3,
     stringArrayWrappersType: 'function',
     stringArrayWrappersChainedCalls: true,
     splitStrings: true,
-    splitStringsChunkLength: 8
+    splitStringsChunkLength: 5,
+    numbersToExpressions: true,
+    simplify: true
   };
 }
 
@@ -98,7 +121,7 @@ app.post('/api/obfuscate', async (req, res) => {
     if (!['html', 'js'].includes(type)) {
       return res.status(400).json({ error: 'ประเภทไฟล์ไม่ถูกต้อง' });
     }
-    if (!['normal', 'strong', 'maximum'].includes(level)) {
+    if (!['normal', 'strong', 'maximum', 'extreme'].includes(level)) {
       return res.status(400).json({ error: 'ระดับการแปลงไม่ถูกต้อง' });
     }
 
