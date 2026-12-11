@@ -50,7 +50,7 @@
       event.target.value = '';
       return;
     }
-    if (file.size > 500000) {
+    if (file.size > 5000000) {
       setStatus('ไฟล์ใหญ่เกินกำหนด (สูงสุด 500 KB)', 'bad');
       event.target.value = '';
       return;
