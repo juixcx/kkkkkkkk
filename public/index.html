@@ -33,8 +33,14 @@
             <option value="normal">Normal</option>
             <option value="strong">Strong</option>
             <option value="maximum" selected>Maximum</option>
+            <option value="extreme">Extreme (RC4 + Control Flow)</option>
           </select>
         </label>
+      </div>
+      <div class="file-row">
+        <label class="btn secondary file-btn" for="fileInput">📂 เลือกไฟล์ .js / .html</label>
+        <input id="fileInput" type="file" accept=".js,.mjs,.cjs,.html,.htm,text/javascript,text/html" hidden>
+        <span id="fileName" class="file-name">ยังไม่ได้เลือกไฟล์</span>
       </div>
       <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="วาง JavaScript ที่ต้องการ Obfuscate..."></textarea>
       <div class="actions">
@@ -62,11 +68,11 @@
   </article>
 </section>
 <section class="features">
-  <div><b>🧬 JavaScript Obfuscator</b><span>เปลี่ยนชื่อตัวแปร, string array, control-flow flattening และ dead-code injection ตามระดับที่เลือก</span></div>
+  <div><b>🧬 JavaScript Obfuscator</b><span>โหมด Extreme เพิ่ม RC4 string encoding, string splitting, control-flow flattening และ dead-code injection</span></div>
   <div><b>🧹 HTML Minifier</b><span>ย่อ HTML และ CSS โดยคง JavaScript ภายในแท็ก script ไว้เพื่อไม่เปลี่ยนพฤติกรรมโดยไม่ตั้งใจ</span></div>
   <div><b>🔒 Self-hosted</b><span>ประมวลผลบนเซิร์ฟเวอร์ที่คุณเปิดเอง ไม่ส่งโค้ดไปยังบริการ obfuscation ภายนอก</span></div>
 </section>
-<footer>คำเตือน: Obfuscation ไม่ใช่ encryption และไม่สามารถป้องกัน reverse engineering ได้ 100% ควรสำรองและทดสอบโค้ดก่อนใช้งานจริง</footer>
+<footer>คำเตือน: Base64/RC4 และการทำให้อ่านยากไม่ใช่การเข้ารหัสที่ปลอดภัย และไม่สามารถกันการแกะโค้ดได้ 100% ไม่มีโหมดใดรับประกันว่าอ่านไม่ได้ ควรเก็บ secret/API key ไว้ฝั่งเซิร์ฟเวอร์ และทดสอบไฟล์สำรองก่อนใช้งานจริง</footer>
 </div>
 </body>
 </html>
