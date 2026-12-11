@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080812">
+<title>ULTRA OBF PRO</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <a class="brand" href="/"><span class="logo">⚡</span><span>ULTRA <i>OBF</i></span></a>
+  <span class="server"><span class="pulse"></span> LOCAL SERVER</span>
+</header>
+<section class="hero">
+  <div class="eyebrow">ADVANCED CODE TRANSFORMER</div>
+  <h1>ULTRA OBF PRO</h1>
+  <p>เครื่องมือแปลง HTML และ JavaScript บนเซิร์ฟเวอร์ของคุณเอง</p>
+</section>
+<section class="workspace">
+  <article class="panel">
+    <div class="panel-head"><b>◈ SOURCE CODE</b><span class="tag">INPUT</span></div>
+    <div class="panel-body">
+      <div class="toolbar">
+        <div class="tabs" role="tablist" aria-label="ประเภทโค้ด">
+          <button class="tab active" data-type="js" type="button">JavaScript</button>
+          <button class="tab" data-type="html" type="button">HTML</button>
+        </div>
+        <label class="level-label">ระดับ
+          <select id="level">
+            <option value="normal">Normal</option>
+            <option value="strong">Strong</option>
+            <option value="maximum" selected>Maximum</option>
+          </select>
+        </label>
+      </div>
+      <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="วาง JavaScript ที่ต้องการ Obfuscate..."></textarea>
+      <div class="actions">
+        <button class="btn primary" id="run">⚡ เริ่มแปลงโค้ด</button>
+        <button class="btn secondary" id="sample">ใส่ตัวอย่าง</button>
+        <button class="btn ghost" id="clear">ล้าง</button>
+      </div>
+      <p class="status" id="status" aria-live="polite">กำลังตรวจสอบเซิร์ฟเวอร์...</p>
+    </div>
+  </article>
+  <article class="panel">
+    <div class="panel-head"><b>◈ OUTPUT CODE</b><span class="tag" id="outputTag">WAITING</span></div>
+    <div class="panel-body">
+      <textarea id="output" readonly spellcheck="false" placeholder="ผลลัพธ์จะแสดงตรงนี้..."></textarea>
+      <div class="actions">
+        <button class="btn primary" id="copy">คัดลอก</button>
+        <button class="btn secondary" id="download">ดาวน์โหลดไฟล์</button>
+      </div>
+      <div class="stats">
+        <span>ต้นฉบับ <b id="before">—</b></span>
+        <span>ผลลัพธ์ <b id="after">—</b></span>
+        <span>ขนาดเปลี่ยน <b id="delta">—</b></span>
+      </div>
+    </div>
+  </article>
+</section>
+<section class="features">
+  <div><b>🧬 JavaScript Obfuscator</b><span>เปลี่ยนชื่อตัวแปร, string array, control-flow flattening และ dead-code injection ตามระดับที่เลือก</span></div>
+  <div><b>🧹 HTML Minifier</b><span>ย่อ HTML และ CSS โดยคง JavaScript ภายในแท็ก script ไว้เพื่อไม่เปลี่ยนพฤติกรรมโดยไม่ตั้งใจ</span></div>
+  <div><b>🔒 Self-hosted</b><span>ประมวลผลบนเซิร์ฟเวอร์ที่คุณเปิดเอง ไม่ส่งโค้ดไปยังบริการ obfuscation ภายนอก</span></div>
+</section>
+<footer>คำเตือน: Obfuscation ไม่ใช่ encryption และไม่สามารถป้องกัน reverse engineering ได้ 100% ควรสำรองและทดสอบโค้ดก่อนใช้งานจริง</footer>
+</div>
+</body>
+</html>
