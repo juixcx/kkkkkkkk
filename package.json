@@ -1,0 +1,21 @@
+{
+  "name": "ultra-obf-pro",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Self-hosted HTML minifier and JavaScript obfuscator",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "html-minifier-terser": "^7.2.0",
+    "javascript-obfuscator": "^4.1.1"
+  }
+}
